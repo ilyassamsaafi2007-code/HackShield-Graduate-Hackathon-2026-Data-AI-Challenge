@@ -11,3 +11,22 @@ participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+# INTELLEDATA local files
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+models/*.pt
+models/*.joblib
+runs/
+*.db
+# External labelled fraud datasets and trained ML artifacts (do not commit)
+data/fraud/*.csv
+models/*.joblib
+vericlaim/data/fraud/*.csv
+# Local image training dataset; keep repository lightweight
+vericlaim/data/automobile_damage/
+
+yolo11n.pt
+*.pt
+*.joblib

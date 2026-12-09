@@ -1,0 +1,3 @@
+estimate_mismatch_ratio,quote_before_incident,incident_amount_log,has_image,has_estimate,policy_active,image_damage_count,damage_area_ratio,incident_type,fraud_label
+0.02,0,7.52,1,1,1,1,0.08,collision,0
+0.48,1,8.10,1,1,1,2,0.14,collision,1

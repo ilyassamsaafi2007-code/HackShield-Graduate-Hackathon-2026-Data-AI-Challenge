@@ -1,0 +1,758 @@
+[
+  {
+    "claim_id": "CLM-SYN-001",
+    "status": "processed",
+    "decision": "covered",
+    "route": "automatic",
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "eligible_amount_eur": 1550.0,
+    "citations": [
+      "C-01",
+      "C-05"
+    ],
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "explanation": "Collision coverage and policy dates are consistent with the evidence packet.",
+    "evidence_store": {
+      "claim_id": "CLM-SYN-001",
+      "domain": "auto",
+      "evidences": [
+        {
+          "evidence_id": "ev-form-incident-date",
+          "source_type": "form",
+          "source_ref": "claim.json#/incident/date",
+          "claim": "Declared incident date is 2026-11-17.",
+          "confidence": 1.0,
+          "attributes": {
+            "incident_date": "2026-11-17",
+            "incident_type": "collision"
+          }
+        },
+        {
+          "evidence_id": "ev-form-claim-amount",
+          "source_type": "form",
+          "source_ref": "claim.json#/estimated_amount_eur",
+          "claim": "Claimed amount is 1850 EUR.",
+          "confidence": 1.0,
+          "attributes": {
+            "amount_eur": 1850
+          }
+        },
+        {
+          "evidence_id": "ev-image-1",
+          "source_type": "image",
+          "source_ref": "damage-left-side.svg",
+          "claim": "Image file checked (SVG); no semantic damage classification available (svg_metadata_only).",
+          "confidence": 0.75,
+          "attributes": {
+            "valid": true,
+            "format": "SVG",
+            "width": null,
+            "height": null,
+            "description": "Illustration synthetique d'un dommage lateral Vehicule vu de cote avec une zone rouge sur la portiere avant gauche.",
+            "analysis_method": "svg_metadata_only",
+            "confidence": 0.75,
+            "vision_model": {
+              "available": false,
+              "status": "svg_metadata_only",
+              "detections": [],
+              "message": "SVG metadata is not visual damage recognition."
+            }
+          }
+        },
+        {
+          "evidence_id": "ev-document-2",
+          "source_type": "pdf",
+          "source_ref": "repair-estimate.txt",
+          "claim": "Repair estimate fields extracted: amount=1850.0 EUR; quote_date=2026-11-18.",
+          "confidence": 0.98,
+          "attributes": {
+            "amount_eur": 1850.0,
+            "quote_date": "2026-11-18",
+            "extraction_type": "text",
+            "text_characters": 194
+          }
+        },
+        {
+          "evidence_id": "ev-contract-c-01",
+          "source_type": "contract",
+          "source_ref": "auto-policy-synthetic.md#C-01",
+          "claim": "## Clause C-01 - Collision damage Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+          "confidence": 1.0,
+          "attributes": {
+            "clause_id": "C-01",
+            "retrieval_score": 0.25,
+            "matched_terms": [
+              "collision",
+              "dates",
+              "effective"
+            ]
+          }
+        },
+        {
+          "evidence_id": "ev-contract-c-05",
+          "source_type": "contract",
+          "source_ref": "auto-policy-synthetic.md#C-05",
+          "claim": "## Clause C-05 - Deductible When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+          "confidence": 1.0,
+          "attributes": {
+            "clause_id": "C-05",
+            "retrieval_score": 0.0,
+            "matched_terms": []
+          }
+        }
+      ],
+      "fraud": {
+        "score": 0.0,
+        "signals": []
+      },
+      "consistency": {
+        "status": "consistent",
+        "issues": []
+      }
+    },
+    "contract_retrieval": [
+      {
+        "clause_id": "C-01",
+        "title": "Collision damage",
+        "retrieval_score": 0.25,
+        "matched_terms": [
+          "collision",
+          "dates",
+          "effective"
+        ]
+      },
+      {
+        "clause_id": "C-03",
+        "title": "Evidence requirement",
+        "retrieval_score": 0.25,
+        "matched_terms": [
+          "evidence",
+          "fraud",
+          "review"
+        ]
+      },
+      {
+        "clause_id": "C-02",
+        "title": "Mechanical failure",
+        "retrieval_score": 0.167,
+        "matched_terms": [
+          "collision",
+          "coverage"
+        ]
+      }
+    ],
+    "vision": {
+      "model_available": false,
+      "images_with_detections": 0,
+      "outputs": [
+        {
+          "available": false,
+          "status": "svg_metadata_only",
+          "detections": [],
+          "message": "SVG metadata is not visual damage recognition."
+        }
+      ]
+    },
+    "fraud_model": null,
+    "arbitration": {
+      "decision": "covered",
+      "route": "automatic",
+      "eligible_amount_eur": 1550.0,
+      "reasons": [
+        "Collision coverage and policy dates are consistent with the evidence packet."
+      ],
+      "input_boundary": "EvidenceStore + policy summary only; raw attachments not provided",
+      "needs_human_review": false
+    },
+    "metrics": {
+      "policy_active": true,
+      "has_image_attachment": true,
+      "has_repair_estimate": true,
+      "image_count": 1,
+      "document_count": 1,
+      "estimate_amount_eur": 1850.0,
+      "estimate_date": "2026-11-18"
+    },
+    "consistency_audit": {
+      "citation_integrity": "passed",
+      "invalid_citations": [],
+      "evidence_count": 6,
+      "review_required": false
+    },
+    "draft_letter": {
+      "language": "fr",
+      "subject": "Votre dossier de sinistre CLM-SYN-001 — résultat indicatif",
+      "body": "Nous avons analysé votre dossier CLM-SYN-001. Orientation indicative : covered. Motif : Collision coverage and policy dates are consistent with the evidence packet. Références contractuelles consultées : C-01, C-05. Cette sortie est un brouillon automatisé et ne constitue pas une décision définitive. Une vérification par un gestionnaire habilité est nécessaire avant toute communication officielle."
+    },
+    "error_states": []
+  },
+  {
+    "claim_id": "CLM-SYN-002",
+    "status": "processed",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-01",
+      "C-03"
+    ],
+    "confidence": 0.55,
+    "needs_human_review": true,
+    "explanation": "Required evidence is missing or inconsistent. Evidence or consistency issues were detected.",
+    "evidence_store": {
+      "claim_id": "CLM-SYN-002",
+      "domain": "auto",
+      "evidences": [
+        {
+          "evidence_id": "ev-form-incident-date",
+          "source_type": "form",
+          "source_ref": "claim.json#/incident/date",
+          "claim": "Declared incident date is 2026-11-20.",
+          "confidence": 1.0,
+          "attributes": {
+            "incident_date": "2026-11-20",
+            "incident_type": "collision"
+          }
+        },
+        {
+          "evidence_id": "ev-form-claim-amount",
+          "source_type": "form",
+          "source_ref": "claim.json#/estimated_amount_eur",
+          "claim": "Claimed amount is 4200 EUR.",
+          "confidence": 1.0,
+          "attributes": {
+            "amount_eur": 4200
+          }
+        },
+        {
+          "evidence_id": "ev-image-1",
+          "source_type": "image",
+          "source_ref": "damage-front-bumper.svg",
+          "claim": "Image file checked (SVG); no semantic damage classification available (svg_metadata_only).",
+          "confidence": 0.75,
+          "attributes": {
+            "valid": true,
+            "format": "SVG",
+            "width": null,
+            "height": null,
+            "description": "Vue avant synthetique sans dommage notable Vehicule vu de face avec un pare-chocs intact.",
+            "analysis_method": "svg_metadata_only",
+            "confidence": 0.75,
+            "vision_model": {
+              "available": false,
+              "status": "svg_metadata_only",
+              "detections": [],
+              "message": "SVG metadata is not visual damage recognition."
+            }
+          }
+        },
+        {
+          "evidence_id": "ev-contract-c-01",
+          "source_type": "contract",
+          "source_ref": "auto-policy-synthetic.md#C-01",
+          "claim": "## Clause C-01 - Collision damage Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+          "confidence": 1.0,
+          "attributes": {
+            "clause_id": "C-01",
+            "retrieval_score": 0.231,
+            "matched_terms": [
+              "collision",
+              "dates",
+              "effective"
+            ]
+          }
+        },
+        {
+          "evidence_id": "ev-contract-c-03",
+          "source_type": "contract",
+          "source_ref": "auto-policy-synthetic.md#C-03",
+          "claim": "## Clause C-03 - Evidence requirement The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+          "confidence": 1.0,
+          "attributes": {
+            "clause_id": "C-03",
+            "retrieval_score": 0.231,
+            "matched_terms": [
+              "evidence",
+              "fraud",
+              "review"
+            ]
+          }
+        }
+      ],
+      "fraud": {
+        "score": 0.0,
+        "signals": []
+      },
+      "consistency": {
+        "status": "ambiguous",
+        "issues": [
+          "Repair estimate evidence is missing or could not be extracted."
+        ]
+      }
+    },
+    "contract_retrieval": [
+      {
+        "clause_id": "C-01",
+        "title": "Collision damage",
+        "retrieval_score": 0.231,
+        "matched_terms": [
+          "collision",
+          "dates",
+          "effective"
+        ]
+      },
+      {
+        "clause_id": "C-03",
+        "title": "Evidence requirement",
+        "retrieval_score": 0.231,
+        "matched_terms": [
+          "evidence",
+          "fraud",
+          "review"
+        ]
+      },
+      {
+        "clause_id": "C-02",
+        "title": "Mechanical failure",
+        "retrieval_score": 0.154,
+        "matched_terms": [
+          "collision",
+          "coverage"
+        ]
+      }
+    ],
+    "vision": {
+      "model_available": false,
+      "images_with_detections": 0,
+      "outputs": [
+        {
+          "available": false,
+          "status": "svg_metadata_only",
+          "detections": [],
+          "message": "SVG metadata is not visual damage recognition."
+        }
+      ]
+    },
+    "fraud_model": null,
+    "arbitration": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "eligible_amount_eur": null,
+      "reasons": [
+        "Required evidence is missing or inconsistent."
+      ],
+      "input_boundary": "EvidenceStore + policy summary only; raw attachments not provided",
+      "needs_human_review": true
+    },
+    "metrics": {
+      "policy_active": true,
+      "has_image_attachment": true,
+      "has_repair_estimate": false,
+      "image_count": 1,
+      "document_count": 0,
+      "estimate_amount_eur": null,
+      "estimate_date": null
+    },
+    "consistency_audit": {
+      "citation_integrity": "passed",
+      "invalid_citations": [],
+      "evidence_count": 5,
+      "review_required": true
+    },
+    "draft_letter": {
+      "language": "fr",
+      "subject": "Votre dossier de sinistre CLM-SYN-002 — résultat indicatif",
+      "body": "Nous avons analysé votre dossier CLM-SYN-002. Orientation indicative : undetermined. Motif : Required evidence is missing or inconsistent. Evidence or consistency issues were detected. Références contractuelles consultées : C-01, C-03. Cette sortie est un brouillon automatisé et ne constitue pas une décision définitive. Une vérification par un gestionnaire habilité est nécessaire avant toute communication officielle."
+    },
+    "error_states": [
+      "needs_human_review"
+    ]
+  },
+  {
+    "claim_id": "CLM-SYN-003",
+    "status": "processed",
+    "decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_score": 0.85,
+    "fraud_risk": "high",
+    "fraud_signals": [
+      "Amount mismatch of 81%: form=9800 EUR vs estimate=1850 EUR (weight 0.45).",
+      "Repair quote date (2026-11-18) precedes incident date (2026-11-25) (weight 0.40)."
+    ],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-01",
+      "C-04"
+    ],
+    "confidence": 0.55,
+    "needs_human_review": true,
+    "explanation": "High explainable fraud-risk indicator requires specialist review. Fraud indicators require investigation; they are not proof of fraud.",
+    "evidence_store": {
+      "claim_id": "CLM-SYN-003",
+      "domain": "auto",
+      "evidences": [
+        {
+          "evidence_id": "ev-form-incident-date",
+          "source_type": "form",
+          "source_ref": "claim.json#/incident/date",
+          "claim": "Declared incident date is 2026-11-25.",
+          "confidence": 1.0,
+          "attributes": {
+            "incident_date": "2026-11-25",
+            "incident_type": "collision"
+          }
+        },
+        {
+          "evidence_id": "ev-form-claim-amount",
+          "source_type": "form",
+          "source_ref": "claim.json#/estimated_amount_eur",
+          "claim": "Claimed amount is 9800 EUR.",
+          "confidence": 1.0,
+          "attributes": {
+            "amount_eur": 9800
+          }
+        },
+        {
+          "evidence_id": "ev-image-1",
+          "source_type": "image",
+          "source_ref": "damage-left-side.svg",
+          "claim": "Image file checked (SVG); no semantic damage classification available (svg_metadata_only).",
+          "confidence": 0.75,
+          "attributes": {
+            "valid": true,
+            "format": "SVG",
+            "width": null,
+            "height": null,
+            "description": "Illustration synthetique d'un dommage lateral Vehicule vu de cote avec une zone rouge sur la portiere avant gauche.",
+            "analysis_method": "svg_metadata_only",
+            "confidence": 0.75,
+            "vision_model": {
+              "available": false,
+              "status": "svg_metadata_only",
+              "detections": [],
+              "message": "SVG metadata is not visual damage recognition."
+            }
+          }
+        },
+        {
+          "evidence_id": "ev-document-2",
+          "source_type": "pdf",
+          "source_ref": "repair-estimate.txt",
+          "claim": "Repair estimate fields extracted: amount=1850.0 EUR; quote_date=2026-11-18.",
+          "confidence": 0.98,
+          "attributes": {
+            "amount_eur": 1850.0,
+            "quote_date": "2026-11-18",
+            "extraction_type": "text",
+            "text_characters": 194
+          }
+        },
+        {
+          "evidence_id": "ev-contract-c-01",
+          "source_type": "contract",
+          "source_ref": "auto-policy-synthetic.md#C-01",
+          "claim": "## Clause C-01 - Collision damage Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+          "confidence": 1.0,
+          "attributes": {
+            "clause_id": "C-01",
+            "retrieval_score": 0.375,
+            "matched_terms": [
+              "collision",
+              "damage",
+              "dates",
+              "effective",
+              "incident",
+              "reported"
+            ]
+          }
+        },
+        {
+          "evidence_id": "ev-contract-c-04",
+          "source_type": "contract",
+          "source_ref": "auto-policy-synthetic.md#C-04",
+          "claim": "## Clause C-04 - Fraud review Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+          "confidence": 1.0,
+          "attributes": {
+            "clause_id": "C-04",
+            "retrieval_score": 0.0,
+            "matched_terms": []
+          }
+        }
+      ],
+      "fraud": {
+        "score": 0.85,
+        "signals": [
+          "Amount mismatch of 81%: form=9800 EUR vs estimate=1850 EUR (weight 0.45).",
+          "Repair quote date (2026-11-18) precedes incident date (2026-11-25) (weight 0.40)."
+        ]
+      },
+      "consistency": {
+        "status": "inconsistent",
+        "issues": []
+      }
+    },
+    "contract_retrieval": [
+      {
+        "clause_id": "C-01",
+        "title": "Collision damage",
+        "retrieval_score": 0.375,
+        "matched_terms": [
+          "collision",
+          "damage",
+          "dates",
+          "effective",
+          "incident",
+          "reported"
+        ]
+      },
+      {
+        "clause_id": "C-03",
+        "title": "Evidence requirement",
+        "retrieval_score": 0.312,
+        "matched_terms": [
+          "damage",
+          "evidence",
+          "fraud",
+          "incident",
+          "review"
+        ]
+      },
+      {
+        "clause_id": "C-02",
+        "title": "Mechanical failure",
+        "retrieval_score": 0.25,
+        "matched_terms": [
+          "an",
+          "collision",
+          "coverage",
+          "damage"
+        ]
+      }
+    ],
+    "vision": {
+      "model_available": false,
+      "images_with_detections": 0,
+      "outputs": [
+        {
+          "available": false,
+          "status": "svg_metadata_only",
+          "detections": [],
+          "message": "SVG metadata is not visual damage recognition."
+        }
+      ]
+    },
+    "fraud_model": null,
+    "arbitration": {
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "eligible_amount_eur": null,
+      "reasons": [
+        "High explainable fraud-risk indicator requires specialist review."
+      ],
+      "input_boundary": "EvidenceStore + policy summary only; raw attachments not provided",
+      "needs_human_review": true
+    },
+    "metrics": {
+      "policy_active": true,
+      "has_image_attachment": true,
+      "has_repair_estimate": true,
+      "image_count": 1,
+      "document_count": 1,
+      "estimate_amount_eur": 1850.0,
+      "estimate_date": "2026-11-18"
+    },
+    "consistency_audit": {
+      "citation_integrity": "passed",
+      "invalid_citations": [],
+      "evidence_count": 6,
+      "review_required": true
+    },
+    "draft_letter": {
+      "language": "fr",
+      "subject": "Votre dossier de sinistre CLM-SYN-003 — résultat indicatif",
+      "body": "Nous avons analysé votre dossier CLM-SYN-003. Orientation indicative : undetermined. Motif : High explainable fraud-risk indicator requires specialist review. Fraud indicators require investigation; they are not proof of fraud. Références contractuelles consultées : C-01, C-04. Cette sortie est un brouillon automatisé et ne constitue pas une décision définitive. Une vérification par un gestionnaire habilité est nécessaire avant toute communication officielle."
+    },
+    "error_states": [
+      "needs_human_review"
+    ]
+  },
+  {
+    "claim_id": "CLM-SYN-004",
+    "status": "processed",
+    "decision": "not_covered",
+    "route": "automatic",
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-01",
+      "C-02"
+    ],
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "explanation": "Mechanical failure is not included in collision damage coverage. Evidence or consistency issues were detected.",
+    "evidence_store": {
+      "claim_id": "CLM-SYN-004",
+      "domain": "auto",
+      "evidences": [
+        {
+          "evidence_id": "ev-form-incident-date",
+          "source_type": "form",
+          "source_ref": "claim.json#/incident/date",
+          "claim": "Declared incident date is 2026-11-28.",
+          "confidence": 1.0,
+          "attributes": {
+            "incident_date": "2026-11-28",
+            "incident_type": "mechanical_failure"
+          }
+        },
+        {
+          "evidence_id": "ev-form-claim-amount",
+          "source_type": "form",
+          "source_ref": "claim.json#/estimated_amount_eur",
+          "claim": "Claimed amount is 3100 EUR.",
+          "confidence": 1.0,
+          "attributes": {
+            "amount_eur": 3100
+          }
+        },
+        {
+          "evidence_id": "ev-document-1",
+          "source_type": "pdf",
+          "source_ref": "repair-estimate.txt",
+          "claim": "Repair estimate fields extracted: amount=1850.0 EUR; quote_date=2026-11-18.",
+          "confidence": 0.98,
+          "attributes": {
+            "amount_eur": 1850.0,
+            "quote_date": "2026-11-18",
+            "extraction_type": "text",
+            "text_characters": 194
+          }
+        },
+        {
+          "evidence_id": "ev-contract-c-01",
+          "source_type": "contract",
+          "source_ref": "auto-policy-synthetic.md#C-01",
+          "claim": "## Clause C-01 - Collision damage Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+          "confidence": 1.0,
+          "attributes": {
+            "clause_id": "C-01",
+            "retrieval_score": 0.231,
+            "matched_terms": [
+              "collision",
+              "dates",
+              "effective"
+            ]
+          }
+        },
+        {
+          "evidence_id": "ev-contract-c-02",
+          "source_type": "contract",
+          "source_ref": "auto-policy-synthetic.md#C-02",
+          "claim": "## Clause C-02 - Mechanical failure Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+          "confidence": 1.0,
+          "attributes": {
+            "clause_id": "C-02",
+            "retrieval_score": 0.385,
+            "matched_terms": [
+              "collision",
+              "coverage",
+              "failure",
+              "mechanical",
+              "without"
+            ]
+          }
+        }
+      ],
+      "fraud": {
+        "score": 0.0,
+        "signals": []
+      },
+      "consistency": {
+        "status": "ambiguous",
+        "issues": [
+          "No supported damage image was provided."
+        ]
+      }
+    },
+    "contract_retrieval": [
+      {
+        "clause_id": "C-02",
+        "title": "Mechanical failure",
+        "retrieval_score": 0.385,
+        "matched_terms": [
+          "collision",
+          "coverage",
+          "failure",
+          "mechanical",
+          "without"
+        ]
+      },
+      {
+        "clause_id": "C-03",
+        "title": "Evidence requirement",
+        "retrieval_score": 0.308,
+        "matched_terms": [
+          "a",
+          "evidence",
+          "fraud",
+          "review"
+        ]
+      },
+      {
+        "clause_id": "C-01",
+        "title": "Collision damage",
+        "retrieval_score": 0.231,
+        "matched_terms": [
+          "collision",
+          "dates",
+          "effective"
+        ]
+      }
+    ],
+    "vision": {
+      "model_available": false,
+      "images_with_detections": 0,
+      "outputs": []
+    },
+    "fraud_model": null,
+    "arbitration": {
+      "decision": "not_covered",
+      "route": "automatic",
+      "eligible_amount_eur": null,
+      "reasons": [
+        "Mechanical failure is not included in collision damage coverage."
+      ],
+      "input_boundary": "EvidenceStore + policy summary only; raw attachments not provided",
+      "needs_human_review": false
+    },
+    "metrics": {
+      "policy_active": true,
+      "has_image_attachment": false,
+      "has_repair_estimate": true,
+      "image_count": 0,
+      "document_count": 1,
+      "estimate_amount_eur": 1850.0,
+      "estimate_date": "2026-11-18"
+    },
+    "consistency_audit": {
+      "citation_integrity": "passed",
+      "invalid_citations": [],
+      "evidence_count": 5,
+      "review_required": false
+    },
+    "draft_letter": {
+      "language": "fr",
+      "subject": "Votre dossier de sinistre CLM-SYN-004 — résultat indicatif",
+      "body": "Nous avons analysé votre dossier CLM-SYN-004. Orientation indicative : not_covered. Motif : Mechanical failure is not included in collision damage coverage. Evidence or consistency issues were detected. Références contractuelles consultées : C-01, C-02. Cette sortie est un brouillon automatisé et ne constitue pas une décision définitive. Une vérification par un gestionnaire habilité est nécessaire avant toute communication officielle."
+    },
+    "error_states": []
+  }
+]

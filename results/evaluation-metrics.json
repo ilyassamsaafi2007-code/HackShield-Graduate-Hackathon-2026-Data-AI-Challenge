@@ -1,0 +1,12 @@
+{
+  "dataset": "repository synthetic development set",
+  "n_cases": 4,
+  "decision_accuracy": 1.0,
+  "route_accuracy": 1.0,
+  "fraud_risk_label_accuracy": 1.0,
+  "human_or_fraud_review_cases": 2,
+  "human_or_fraud_review_rate": 0.5,
+  "total_processing_seconds": 0.00375,
+  "mean_processing_seconds_per_case": 0.000937,
+  "warning": "Tiny, visible synthetic development set; results are not a generalization estimate and not an independent benchmark."
+}

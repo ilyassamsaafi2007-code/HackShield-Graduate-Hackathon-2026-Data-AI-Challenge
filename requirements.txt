@@ -1,0 +1,13 @@
+streamlit>=1.32
+pytest>=8.0
+jsonschema>=4.21
+pymupdf>=1.24
+Pillow>=10.0
+reportlab>=4.0
+pandas>=2.0
+scikit-learn>=1.4
+joblib>=1.3
+# Optional for trained visual damage detection:
+# ultralytics>=8.3
+# Optional OCR for scanned PDFs (also install the Tesseract system binary):
+# pytesseract>=0.3.10
